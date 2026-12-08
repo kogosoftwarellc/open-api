@@ -172,6 +172,7 @@ export namespace OpenAPIV3_2 {
     OpenAPIV3_1.ResponseObject,
     {
       summary?: string;
+      description?: string;
       headers?: { [header: string]: ReferenceObject | HeaderObject };
       content?: { [media: string]: MediaTypeObject };
       links?: { [link: string]: ReferenceObject | LinkObject };
