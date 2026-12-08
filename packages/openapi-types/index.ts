@@ -101,28 +101,48 @@ export namespace OpenAPIV3_2 {
     QUERY = 'query',
   }
 
-  export type PathItemObject<T extends {} = {}> = Modify<
-    OpenAPIV3_1.PathItemObject<T>,
+  export type PathItemObject<T extends {} = {}> = Omit<
+    Modify<
+      OpenAPIV3_1.PathItemObject<T>,
+      {
+        query?: OperationObject<T>;
+        additionalOperations?: Record<string, OperationObject<T>>;
+        parameters?: (ReferenceObject | ParameterObject)[];
+      }
+    >,
+    OpenAPIV3.HttpMethods
+  > & {
+    [method in HttpMethods]?: OperationObject<T>;
+  };
+
+  export type OperationObject<T extends {} = {}> = Modify<
+    OpenAPIV3_1.OperationObject<T>,
     {
-      query?: OperationObject<T>;
-      additionalOperations?: Record<string, OperationObject<T>>;
+      parameters?: (ReferenceObject | ParameterObject)[];
+      requestBody?: ReferenceObject | RequestBodyObject;
+      responses?: ResponsesObject;
+      callbacks?: Record<string, ReferenceObject | CallbackObject>;
     }
   > &
-    {
-      [method in HttpMethods]?: OperationObject<T>;
-    };
-
-  export type OperationObject<T extends {} = {}> = OpenAPIV3_1.OperationObject<
-    T
-  >;
+    T;
 
   export type ExternalDocumentationObject = OpenAPIV3_1.ExternalDocumentationObject;
 
-  export type ParameterObject = OpenAPIV3_1.ParameterObject;
+  type ParameterBaseFields = {
+    content?: Record<string, ReferenceObject | MediaTypeObject>;
+  };
 
-  export type HeaderObject = OpenAPIV3_1.HeaderObject;
+  export type ParameterObject = Modify<
+    OpenAPIV3_1.ParameterObject,
+    ParameterBaseFields
+  >;
 
-  export type ParameterBaseObject = OpenAPIV3_1.ParameterBaseObject;
+  export type HeaderObject = ParameterBaseObject;
+
+  export type ParameterBaseObject = Modify<
+    OpenAPIV3_1.ParameterBaseObject,
+    ParameterBaseFields
+  >;
 
   export type NonArraySchemaObjectType = OpenAPIV3_1.NonArraySchemaObjectType;
 
@@ -151,15 +171,21 @@ export namespace OpenAPIV3_2 {
       itemSchema?: SchemaObject | ReferenceObject;
       prefixEncoding?: EncodingObject[];
       itemEncoding?: EncodingObject;
+      encoding?: Record<string, EncodingObject>;
     }
   >;
 
-  export type EncodingObject = OpenAPIV3_1.EncodingObject;
+  export type EncodingObject = Modify<
+    OpenAPIV3_1.EncodingObject,
+    {
+      headers?: Record<string, ReferenceObject | HeaderObject>;
+    }
+  >;
 
   export type RequestBodyObject = Modify<
     OpenAPIV3_1.RequestBodyObject,
     {
-      content: { [media: string]: MediaTypeObject };
+      content: { [media: string]: ReferenceObject | MediaTypeObject };
     }
   >;
 
@@ -173,7 +199,7 @@ export namespace OpenAPIV3_2 {
     {
       summary?: string;
       headers?: { [header: string]: ReferenceObject | HeaderObject };
-      content?: { [media: string]: MediaTypeObject };
+      content?: { [media: string]: ReferenceObject | MediaTypeObject };
       links?: { [link: string]: ReferenceObject | LinkObject };
     }
   >;
