@@ -60,6 +60,8 @@ export namespace OpenAPIV3_2 {
   export type Document<T extends {} = {}> = Modify<
     Omit<OpenAPIV3_1.Document<T>, 'paths' | 'webhooks' | 'components' | 'tags'>,
     {
+      $self?: string;
+      servers?: ServerObject[];
       paths?: PathsObject<T>;
       webhooks?: Record<string, PathItemObject | ReferenceObject>;
       components?: ComponentsObject;
@@ -80,7 +82,12 @@ export namespace OpenAPIV3_2 {
 
   export type LicenseObject = OpenAPIV3_1.LicenseObject;
 
-  export type ServerObject = OpenAPIV3_1.ServerObject;
+  export type ServerObject = Modify<
+    OpenAPIV3_1.ServerObject,
+    {
+      name?: string;
+    }
+  >;
 
   export type ServerVariableObject = OpenAPIV3_1.ServerVariableObject;
 
@@ -101,60 +108,144 @@ export namespace OpenAPIV3_2 {
     QUERY = 'query',
   }
 
-  export type PathItemObject<T extends {} = {}> = Modify<
-    OpenAPIV3_1.PathItemObject<T>,
+  export type PathItemObject<T extends {} = {}> = Omit<
+    Modify<
+      OpenAPIV3_1.PathItemObject<T>,
+      {
+        query?: OperationObject<T>;
+        additionalOperations?: Record<string, OperationObject<T>>;
+        parameters?: (ReferenceObject | ParameterObject)[];
+        servers?: ServerObject[];
+      }
+    >,
+    OpenAPIV3.HttpMethods
+  > & {
+    [method in HttpMethods]?: OperationObject<T>;
+  };
+
+  export type OperationObject<T extends {} = {}> = Modify<
+    OpenAPIV3_1.OperationObject<T>,
     {
-      query?: OperationObject<T>;
-      additionalOperations?: Record<string, OperationObject<T>>;
+      parameters?: (ReferenceObject | ParameterObject)[];
+      servers?: ServerObject[];
     }
   > &
-    {
-      [method in HttpMethods]?: OperationObject<T>;
-    };
-
-  export type OperationObject<T extends {} = {}> = OpenAPIV3_1.OperationObject<
-    T
-  >;
+    T;
 
   export type ExternalDocumentationObject = OpenAPIV3_1.ExternalDocumentationObject;
 
-  export type ParameterObject = OpenAPIV3_1.ParameterObject;
+  type ParameterBaseFields = {
+    schema?: ReferenceObject | SchemaObject;
+    examples?: Record<string, ReferenceObject | ExampleObject>;
+  };
 
-  export type HeaderObject = OpenAPIV3_1.HeaderObject;
+  export type ParameterObject = Modify<
+    OpenAPIV3_1.ParameterObject,
+    ParameterBaseFields
+  >;
 
-  export type ParameterBaseObject = OpenAPIV3_1.ParameterBaseObject;
+  export type HeaderObject = ParameterBaseObject;
+
+  export type ParameterBaseObject = Modify<
+    OpenAPIV3_1.ParameterBaseObject,
+    ParameterBaseFields
+  >;
 
   export type NonArraySchemaObjectType = OpenAPIV3_1.NonArraySchemaObjectType;
 
   export type ArraySchemaObjectType = OpenAPIV3_1.ArraySchemaObjectType;
 
-  export type SchemaObject = OpenAPIV3_1.SchemaObject;
+  export type SchemaObject =
+    | ArraySchemaObject
+    | NonArraySchemaObject
+    | MixedSchemaObject
+    | boolean;
 
-  export interface ArraySchemaObject extends OpenAPIV3_1.ArraySchemaObject {}
+  export interface ArraySchemaObject extends BaseSchemaObject {
+    type: ArraySchemaObjectType;
+    items: ReferenceObject | SchemaObject;
+  }
 
-  export interface NonArraySchemaObject
-    extends OpenAPIV3_1.NonArraySchemaObject {}
+  export interface NonArraySchemaObject extends BaseSchemaObject {
+    type?: NonArraySchemaObjectType;
+  }
 
-  export type BaseSchemaObject = OpenAPIV3_1.BaseSchemaObject;
+  interface MixedSchemaObject extends BaseSchemaObject {
+    type?: (ArraySchemaObjectType | NonArraySchemaObjectType)[];
+    items?: ReferenceObject | SchemaObject;
+  }
 
-  export type DiscriminatorObject = OpenAPIV3_1.DiscriminatorObject;
+  export type BaseSchemaObject = Modify<
+    OpenAPIV3_1.BaseSchemaObject,
+    {
+      additionalProperties?: boolean | ReferenceObject | SchemaObject;
+      properties?: {
+        [name: string]: ReferenceObject | SchemaObject;
+      };
+      allOf?: (ReferenceObject | SchemaObject)[];
+      oneOf?: (ReferenceObject | SchemaObject)[];
+      anyOf?: (ReferenceObject | SchemaObject)[];
+      not?: ReferenceObject | SchemaObject;
+      discriminator?: DiscriminatorObject;
+      xml?: XMLObject;
+    }
+  >;
 
-  export type XMLObject = OpenAPIV3_1.XMLObject;
+  export type DiscriminatorObject = Modify<
+    OpenAPIV3_1.DiscriminatorObject,
+    {
+      defaultMapping?: string;
+    }
+  >;
+
+  export type XMLObject = Modify<
+    OpenAPIV3_1.XMLObject,
+    {
+      nodeType?: 'element' | 'attribute' | 'text' | 'cdata' | 'none';
+      /**
+       * @deprecated Use `nodeType: 'attribute'` instead. OpenAPI 3.2
+       * deprecates `attribute` in favor of `nodeType`.
+       */
+      attribute?: boolean;
+      /**
+       * @deprecated Use `nodeType: 'element'` instead. OpenAPI 3.2 deprecates
+       * `wrapped` in favor of `nodeType`.
+       */
+      wrapped?: boolean;
+    }
+  >;
 
   export type ReferenceObject = OpenAPIV3_1.ReferenceObject;
 
-  export type ExampleObject = OpenAPIV3_1.ExampleObject;
+  export type ExampleObject = Modify<
+    OpenAPIV3_1.ExampleObject,
+    {
+      dataValue?: any;
+      serializedValue?: string;
+    }
+  >;
 
   export type MediaTypeObject = Modify<
     OpenAPIV3_1.MediaTypeObject,
     {
+      schema?: SchemaObject | ReferenceObject;
+      examples?: Record<string, ReferenceObject | ExampleObject>;
       itemSchema?: SchemaObject | ReferenceObject;
+      prefixEncoding?: EncodingObject[];
+      itemEncoding?: EncodingObject;
+      encoding?: Record<string, EncodingObject>;
+    }
+  >;
+
+  export type EncodingObject = Modify<
+    OpenAPIV3_1.EncodingObject,
+    {
+      headers?: Record<string, ReferenceObject | HeaderObject>;
+      encoding?: Record<string, EncodingObject>;
       prefixEncoding?: EncodingObject[];
       itemEncoding?: EncodingObject;
     }
   >;
-
-  export type EncodingObject = OpenAPIV3_1.EncodingObject;
 
   export type RequestBodyObject = Modify<
     OpenAPIV3_1.RequestBodyObject,
