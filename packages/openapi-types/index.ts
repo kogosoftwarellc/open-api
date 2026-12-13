@@ -414,8 +414,8 @@ export namespace OpenAPIV3_1 {
        * specification may remove it.
        */
       example?: OpenAPIV3.BaseSchemaObject['example'];
-      exclusiveMinimum?: boolean | number;
-      exclusiveMaximum?: boolean | number;
+      exclusiveMinimum?: number;
+      exclusiveMaximum?: number;
       contentMediaType?: string;
       $schema?: string;
       additionalProperties?: boolean | ReferenceObject | SchemaObject;
