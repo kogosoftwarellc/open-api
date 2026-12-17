@@ -58,6 +58,42 @@ describe('using servers attribute', () => {
       });
     });
   });
+  describe('with variable and number enum', () => {
+    const servers = [
+      {
+        url: '/v{version}',
+        variables: {
+          version: {
+            default: 1,
+            enum: [1, 2],
+          },
+        },
+      },
+    ];
+
+    let framework: OpenapiFramework;
+
+    before(() => {
+      // OpenAPI 3.0 only allows strings here, so skip apiDoc validation.
+      framework = new OpenapiFramework({
+        ...generateOpenApiDocArgsWithServers(servers),
+        validateApiDoc: false,
+      });
+    });
+
+    it('should have the enum values as strings', async () => {
+      const testFn = (ctx) => {
+        assert.equal(ctx.basePaths.length, 1);
+        assert.equal(ctx.basePaths[0].path, '/v:version');
+        assert.deepEqual(ctx.basePaths[0].variables.version.enum, ['1', '2']);
+      };
+      await framework.initialize({
+        visitApi: testFn,
+        visitOperation: testFn,
+        visitPath: testFn,
+      });
+    });
+  });
   describe('with multiple urls', () => {
     const servers = [
       {
