@@ -28,9 +28,12 @@ export interface OpenAPIResponseValidatorArgs {
   };
   loggingKey?: string;
   responses: {
-    [responseCode: string]: {
-      schema: OpenAPIV2.Schema | OpenAPIV3.SchemaObject;
-    };
+    [responseCode: string]:
+      | OpenAPIV2.ResponseObject
+      | OpenAPIV3.ResponseObject
+      | {
+          schema: OpenAPIV2.Schema | OpenAPIV3.SchemaObject;
+        };
   };
 
   errorTransformer?(
