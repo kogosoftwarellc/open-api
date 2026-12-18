@@ -28,7 +28,7 @@ describe('customKeywords', function () {
             {
               errorCode: 'x-coerce.openapi.requestValidation',
               location: 'query',
-              message: 'should pass "x-coerce" keyword validation',
+              message: 'must pass "x-coerce" keyword validation',
               path: 'milliseconds',
             },
           ],

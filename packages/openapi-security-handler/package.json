@@ -9,9 +9,9 @@
   ],
   "scripts": {
     "cover": "../../bin/nyc",
-    "prepare": "../../bin/tsc",
     "test-watch": "../../bin/tsc && ../../bin/mocha --watch-extensions ts -w",
-    "test": "../../bin/mocha"
+    "test": "../../bin/mocha",
+    "prepack": "../../bin/tsc"
   },
   "repository": "https://github.com/kogosoftwarellc/open-api/tree/master/packages/openapi-security-handler",
   "keywords": [

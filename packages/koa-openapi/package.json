@@ -9,9 +9,9 @@
   ],
   "scripts": {
     "cover": "../../bin/nyc",
-    "prepare": "../../bin/tsc",
     "test-watch": "../../bin/tsc && ../../bin/mocha --watch-extensions ts -w",
-    "test": "../../bin/mocha"
+    "test": "../../bin/mocha",
+    "prepack": "../../bin/tsc"
   },
   "repository": "https://github.com/kogosoftwarellc/open-api/tree/master/packages/koa-openapi",
   "keywords": [
@@ -30,8 +30,8 @@
   },
   "devDependencies": {
     "@types/koa": "2.11.3",
-    "koa": "2.9.0",
-    "koa-bodyparser": "4.3.0",
-    "koa-router": "9.1.0"
+    "koa": "^2.16.4",
+    "koa-bodyparser": "^4.4.1",
+    "koa-router": "^12.0.1"
   }
 }

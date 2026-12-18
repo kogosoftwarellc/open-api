@@ -10,7 +10,7 @@ describe('with openapi3 multipart form consumes middleware', function () {
   it('should work with single attachment', function (done) {
     request(app)
       .post('/v3/single-attachment')
-      .attach('file', new Buffer('Some test text', 'utf-8'), 'file_a.txt')
+      .attach('file', Buffer.from('Some test text', 'utf-8'), 'file_a.txt')
       .expect(
         200,
         {
@@ -26,8 +26,8 @@ describe('with openapi3 multipart form consumes middleware', function () {
   it('should work with multiple attachments', function (done) {
     request(app)
       .post('/v3/multiple-attachments')
-      .attach('files', new Buffer('Some test text', 'utf-8'), 'file_a.txt')
-      .attach('files', new Buffer('Some test text', 'utf-8'), 'file_b.txt')
+      .attach('files', Buffer.from('Some test text', 'utf-8'), 'file_a.txt')
+      .attach('files', Buffer.from('Some test text', 'utf-8'), 'file_b.txt')
       .expect(
         200,
         {
@@ -45,8 +45,8 @@ describe('with openapi3 multipart form consumes middleware', function () {
     const textFieldValue = 'Some string value';
     request(app)
       .post('/v3/with-text-fields')
-      .attach('files', new Buffer('Some test text', 'utf-8'), 'file_a.txt')
-      .attach('files', new Buffer('Some test text', 'utf-8'), 'file_b.txt')
+      .attach('files', Buffer.from('Some test text', 'utf-8'), 'file_a.txt')
+      .attach('files', Buffer.from('Some test text', 'utf-8'), 'file_b.txt')
       .field('aTextField', textFieldValue)
       .expect(
         200,

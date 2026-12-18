@@ -3,7 +3,7 @@
     "composite": true,
     "declaration": true,
     "target": "ES2020",
-    "module": "commonjs",
+    "module": "NodeNext",
     "moduleResolution": "nodenext",
     "outDir": "dist",
     "sourceMap": true

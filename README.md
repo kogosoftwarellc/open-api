@@ -23,14 +23,15 @@
 
 ## Development
 
-This monorepo uses lerna for development.  See the root package.json for helpful scripts.
+Use Node.js 24.15 or later in the 24.x line and npm 11 for development. npm links the workspaces and uses one root lockfile. Run `npm audit` from the root to check all workspaces. Lerna handles releases.
 
 ### Typical Workflow for Contributors
 
 Let's say you're working on a package under [./packages](https://github.com/kogosoftwarellc/open-api/tree/master/packages).  Here's what you do:
 
 1. `cd open-api`
-1. `npm run bootstrap`
+1. `nvm install` (if using nvm)
+1. `npm ci`
 1. `npm t`
 1. Make your changes.
   1. _Do not bump the version in package.json._  A maintainer will handle that once your PR is merged.
