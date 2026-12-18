@@ -17,9 +17,6 @@ const patternRegExp: CodeOptions['regExp'] = Object.assign(
     try {
       return new RegExp(pattern, u);
     } catch (error) {
-      if (!u) {
-        throw error;
-      }
       try {
         return new RegExp(pattern);
       } catch {
