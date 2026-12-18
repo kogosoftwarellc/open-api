@@ -483,7 +483,10 @@ function getSchemaForMediaType(
   let matchPoints = 0;
   for (const mediaTypeKey in content) {
     if (content.hasOwnProperty(mediaTypeKey)) {
-      if (mediaTypeKey.indexOf(contentType) > -1) {
+      // Compare the type without parameters, so that application/json does not
+      // match application/json-patch+json
+      const mediaType = mediaTypeKey.split(';')[0].trim();
+      if (mediaType === contentType) {
         return mediaTypeKey;
       } else if (mediaTypeKey === '*/*' && wildcardMatchPoints > matchPoints) {
         match = mediaTypeKey;
