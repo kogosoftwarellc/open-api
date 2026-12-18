@@ -1,15 +1,15 @@
 {
   "name": "fetch-openapi",
-  "version": "12.1.3",
+  "version": "13.0.0",
   "description": "Client SDK generator for openapi documents using fetch.",
   "main": "index.js",
   "bin": {
     "fetch-openapi": "./bin/fetch-openapi.js"
   },
   "scripts": {
-    "cover": "istanbul cover _mocha -- ./test/*.js",
+    "cover": "../../bin/nyc './test/**/*.spec.js'",
     "test-watch": "../../bin/mocha -w ./test/*.js",
-    "test": "../../bin/mocha ./test/**/*.spec.js"
+    "test": "../../bin/mocha './test/**/*.spec.js'"
   },
   "repository": "https://github.com/kogosoftwarellc/open-api/tree/master/packages/fetch-openapi",
   "keywords": [
@@ -29,10 +29,6 @@
     "commander": "5.0.0",
     "composites": "^1.1.1",
     "err-handler": "^1.0.5",
-    "request": "*"
-  },
-  "devDependencies": {
-    "istanbul": "0.4.5",
-    "mocha": "10.2.0"
+    "node-fetch": "^2.7.0"
   }
 }

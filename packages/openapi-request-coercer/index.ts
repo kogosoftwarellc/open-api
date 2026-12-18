@@ -120,17 +120,20 @@ function buildCoercer(args) {
   let properties = args.params.filter(byLocation(args.property));
 
   if (args.property === 'formData' && args.requestBody) {
-    const openapiv3formData =
-      args.requestBody?.content['application/x-www-form-urlencoded']?.schema
-        ?.properties;
+    ['application/x-www-form-urlencoded', 'multipart/form-data'].forEach(
+      (mediaType) => {
+        const openapiv3formData =
+          args.requestBody?.content[mediaType]?.schema?.properties;
 
-    if (openapiv3formData) {
-      properties = properties.concat(
-        Object.keys(openapiv3formData).map((k) => {
-          return { ...openapiv3formData[k], name: k };
-        })
-      );
-    }
+        if (openapiv3formData) {
+          properties = properties.concat(
+            Object.keys(openapiv3formData).map((k) => {
+              return { ...openapiv3formData[k], name: k };
+            })
+          );
+        }
+      }
+    );
   }
 
   const coercers = properties.reduce((acc, param) => {

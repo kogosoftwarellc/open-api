@@ -1,12 +1,8 @@
 #!/bin/bash
-
 set -e
 
-mocha="$(dirname $(dirname $0))/node_modules/.bin/mocha"
+if [[ -f tsconfig.json ]]; then
+  set -- -r source-map-support/register -r ts-node/register "$PWD/test/**/*.ts" "$@"
+fi
 
-$mocha \
-  -r source-map-support/register \
-  -r ts-node/register \
-  --recursive \
-  "$PWD/test/**/*.ts" \
-  $@
+exec "$(dirname "$0")/../node_modules/.bin/mocha" --recursive "$@"

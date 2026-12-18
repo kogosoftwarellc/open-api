@@ -16,7 +16,10 @@ export default class BasePath {
     this.path = urlPath;
     for (const variable in server.variables) {
       if (server.variables.hasOwnProperty(variable)) {
-        this.variables[variable] = { enum: server.variables[variable].enum };
+        const values: (string | number)[] | undefined =
+          server.variables[variable].enum;
+        // The values are matched against the URL path, so keep them as strings.
+        this.variables[variable] = { enum: values && values.map(String) };
       }
     }
   }
