@@ -5,9 +5,13 @@ export default class BasePath {
   public readonly path: string = '';
 
   constructor(server: OpenAPIV3.ServerObject) {
+    // Only the path is used. The scheme and the host can hold variables that
+    // URL can't parse (e.g. `{protocol}://{host}:{port}/v1`), so replace them
+    // before parsing.
+    const url = server.url.replace(/^[^:/?#]*:\/\/[^/?#]*/, 'http://localhost');
     // break the url into parts
     // baseUrl param added to make the parsing of relative paths go well
-    const serverUrl = new URL(server.url, 'http://localhost');
+    const serverUrl = new URL(url, 'http://localhost');
     let urlPath = decodeURI(serverUrl.pathname).replace(/\/$/, '');
     if (/{\w+}/.test(urlPath)) {
       // has variable that we need to check out

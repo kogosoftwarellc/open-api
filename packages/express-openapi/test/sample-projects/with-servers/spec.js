@@ -108,6 +108,33 @@ describe('using servers attribute', function () {
       ],
       expectedPaths: ['/v1/users', '/v1/api-docs'],
     },
+    {
+      name: 'with variables in the scheme and the host of the url',
+      servers: [
+        {
+          url: '{protocol}://{environment}/{version}',
+          variables: {
+            protocol: { default: 'https', enum: ['http', 'https'] },
+            environment: { default: 'api.example.com' },
+            version: { default: 'v1', enum: ['v1'] },
+          },
+        },
+      ],
+      expectedPaths: ['/v1/users', '/v1/api-docs'],
+    },
+    {
+      name: 'with variables in the host and the port of the url',
+      servers: [
+        {
+          url: 'http://{host}:{port}/v1',
+          variables: {
+            host: { default: 'localhost' },
+            port: { default: '8080' },
+          },
+        },
+      ],
+      expectedPaths: ['/v1/users', '/v1/api-docs'],
+    },
   ];
 
   for (let test of tests) {
