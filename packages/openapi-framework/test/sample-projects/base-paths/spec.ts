@@ -94,6 +94,48 @@ describe('using servers attribute', () => {
       });
     });
   });
+  describe('with variables in the scheme, the host and the port', () => {
+    const servers = [
+      {
+        url: '{protocol}://{environment}/{version}',
+        variables: {
+          protocol: { default: 'https', enum: ['http', 'https'] },
+          environment: { default: 'api.example.com' },
+          version: { default: 'v1', enum: ['v1', 'v2'] },
+        },
+      },
+      {
+        url: 'http://{host}:{port}/api',
+        variables: {
+          host: { default: 'localhost' },
+          port: { default: '8080' },
+        },
+      },
+    ];
+
+    let framework: OpenapiFramework;
+
+    before(() => {
+      framework = new OpenapiFramework(
+        generateOpenApiDocArgsWithServers(servers)
+      );
+    });
+
+    it('should only use the path of each url', async () => {
+      const testFn = (ctx) => {
+        assert.deepEqual(
+          ctx.basePaths.map((basePath) => basePath.path),
+          ['/:version', '/api']
+        );
+        assert.deepEqual(ctx.basePaths[0].variables.version.enum, ['v1', 'v2']);
+      };
+      await framework.initialize({
+        visitApi: testFn,
+        visitOperation: testFn,
+        visitPath: testFn,
+      });
+    });
+  });
   describe('with multiple urls', () => {
     const servers = [
       {
