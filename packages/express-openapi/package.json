@@ -1,6 +1,6 @@
 {
   "name": "express-openapi",
-  "version": "13.0.1",
+  "version": "13.1.0",
   "description": "An unopinionated OpenAPI framework for express",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -28,7 +28,7 @@
   "homepage": "https://github.com/kogosoftwarellc/open-api/tree/master/packages/express-openapi#readme",
   "dependencies": {
     "express-normalize-query-params-middleware": "^0.5.0",
-    "openapi-framework": "^13.0.1",
+    "openapi-framework": "^13.1.0",
     "openapi-types": "^13.0.1"
   },
   "devDependencies": {
