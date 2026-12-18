@@ -7,7 +7,10 @@ import Ajv, {
   Options,
 } from 'ajv';
 import addFormats from 'ajv-formats';
-import { convertParametersToJSONSchema } from 'openapi-jsonschema-parameters';
+import {
+  convertParametersToJSONSchema,
+  isJsonContentParameter,
+} from 'openapi-jsonschema-parameters';
 import { IJsonSchema, OpenAPI, OpenAPIV3 } from 'openapi-types';
 import { dummyLogger, Logger } from 'ts-log';
 const contentTypeParser = require('content-type');
@@ -65,6 +68,11 @@ export default class OpenAPIRequestValidator
   private validatePath: ValidateFunction;
   private validateQuery: ValidateFunction;
   private enableHeadersLowercase: boolean = true;
+  private jsonContentParameters: JsonContentParameters = {
+    header: [],
+    path: [],
+    query: [],
+  };
 
   constructor(args: OpenAPIRequestValidatorArgs) {
     const loggingKey = args && args.loggingKey ? args.loggingKey + ': ' : '';
@@ -108,6 +116,10 @@ export default class OpenAPIRequestValidator
           schemas.query.additionalProperties = args.additionalQueryProperties;
         }
         querySchema = schemas.query;
+        this.jsonContentParameters = getJsonContentParameters(
+          args.parameters,
+          this.enableHeadersLowercase
+        );
         isBodyRequired =
           // @ts-ignore
           args.parameters.filter(byRequiredBodyParameters).length > 0;
@@ -349,7 +361,13 @@ export default class OpenAPIRequestValidator
     }
 
     if (this.validatePath) {
-      if (!this.validatePath(request.params || {})) {
+      if (
+        !validateWithJsonContent(
+          this.validatePath,
+          request.params || {},
+          this.jsonContentParameters.path
+        )
+      ) {
         errors.push.apply(
           errors,
           withAddedLocation('path', this.validatePath.errors)
@@ -359,11 +377,13 @@ export default class OpenAPIRequestValidator
 
     if (this.validateHeaders) {
       if (
-        !this.validateHeaders(
+        !validateWithJsonContent(
+          this.validateHeaders,
           lowercaseRequestHeaders(
             request.headers || {},
             this.enableHeadersLowercase
-          )
+          ),
+          this.jsonContentParameters.header
         )
       ) {
         errors.push.apply(
@@ -374,7 +394,13 @@ export default class OpenAPIRequestValidator
     }
 
     if (this.validateQuery) {
-      if (!this.validateQuery(request.query || {})) {
+      if (
+        !validateWithJsonContent(
+          this.validateQuery,
+          request.query || {},
+          this.jsonContentParameters.query
+        )
+      ) {
         errors.push.apply(
           errors,
           withAddedLocation('query', this.validateQuery.errors)
@@ -503,6 +529,61 @@ function getSchemaForMediaType(
     }
   }
   return match;
+}
+
+interface JsonContentParameters {
+  header: string[];
+  path: string[];
+  query: string[];
+}
+
+function getJsonContentParameters(
+  parameters,
+  enableHeadersLowercase: boolean
+): JsonContentParameters {
+  const names: JsonContentParameters = { header: [], path: [], query: [] };
+  parameters.filter(isJsonContentParameter).forEach((param) => {
+    if (param.in === 'header') {
+      names.header.push(
+        enableHeadersLowercase ? param.name.toLowerCase() : param.name
+      );
+    } else if (param.in === 'path' || param.in === 'query') {
+      names[param.in].push(param.name);
+    }
+  });
+  return names;
+}
+
+// A parameter described with a JSON media type in `content` arrives as a JSON
+// string. Validate its parsed value, then put the string back, so that the
+// request is left as it is apart from the defaults Ajv fills in. A value that
+// isn't valid JSON is validated as the string.
+function validateWithJsonContent(
+  validate: ValidateFunction,
+  values,
+  names: string[]
+): boolean {
+  const strings = {};
+  names.forEach((name) => {
+    const value = values[name];
+    if (typeof value !== 'string') {
+      return;
+    }
+    try {
+      values[name] = JSON.parse(value);
+      strings[name] = value;
+    } catch (e) {
+      // leave it as the string
+    }
+  });
+
+  try {
+    return validate(values) as boolean;
+  } finally {
+    Object.keys(strings).forEach((name) => {
+      values[name] = strings[name];
+    });
+  }
 }
 
 function lowercaseRequestHeaders(headers, enableHeadersLowercase: boolean) {

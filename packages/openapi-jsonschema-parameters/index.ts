@@ -170,8 +170,9 @@ function getSchema(parameters, type) {
 
     params.forEach((param) => {
       let paramSchema;
-      if ('schema' in param) {
-        paramSchema = handleNullableSchema(param.schema);
+      const contentSchema = getJsonContentSchema(param);
+      if ('schema' in param || contentSchema) {
+        paramSchema = handleNullableSchema(param.schema || contentSchema);
         if ('examples' in param) {
           paramSchema.examples = getExamples(param.examples);
         }
@@ -191,6 +192,27 @@ function getSchema(parameters, type) {
   }
 
   return schema;
+}
+
+const JSON_MEDIA_TYPE_REGEX = /^[^/]+\/([^;]+\+)?json\s*(;|$)/i;
+
+// An OpenAPI 3 parameter can describe its value with `content` instead of
+// `schema`. Only a JSON media type is used here, since its value can be parsed
+// and checked against the schema.
+function getJsonContentSchema(param) {
+  if (!param.content || typeof param.content !== 'object') {
+    return undefined;
+  }
+
+  const mediaType = Object.keys(param.content).find((key) =>
+    JSON_MEDIA_TYPE_REGEX.test(key)
+  );
+
+  return mediaType ? param.content[mediaType].schema : undefined;
+}
+
+export function isJsonContentParameter(param): boolean {
+  return !('schema' in param) && getJsonContentSchema(param) !== undefined;
 }
 
 function getRequiredParams(parameters) {
