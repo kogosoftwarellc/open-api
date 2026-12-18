@@ -5,15 +5,16 @@
   "main": "index.js",
   "private": true,
   "scripts": {
-    "bootstrap": "lerna bootstrap",
-    "clean": "lerna clean",
-    "cover": "lerna run cover",
-    "combine-coverage": "istanbul-combine packages/*/coverage/coverage*.json",
-    "coveralls": "cat ./coverage/lcov.info | coveralls -v",
-    "lint": "tslint -c tslint.json './packages/**/*.[j,t]s'",
-    "pretest": "lerna run prepare",
-    "test": "lerna run test",
-    "publish": "lerna publish"
+    "bootstrap": "npm ci",
+    "clean": "tsc -b packages/*/tsconfig.json --clean",
+    "cover": "npm run cover --workspaces --if-present",
+    "combine-coverage": "node bin/combine-coverage.js",
+    "lint": "eslint packages && prettier --check \"packages/**/*.{js,ts}\"",
+    "pretest": "npm run build",
+    "test": "npm test --workspaces --if-present",
+    "publish": "npm run build && lerna publish",
+    "build": "tsc -b packages/*/tsconfig.json && cp -R packages/openapi-schema-validator/resources packages/openapi-schema-validator/dist/",
+    "precover": "npm run build"
   },
   "repository": {
     "type": "git",
@@ -31,26 +32,35 @@
   "homepage": "https://github.com/kogosoftwarellc/open-api#readme",
   "devDependencies": {
     "@types/mocha": "^7.0.0",
+    "@types/node": "^24",
+    "@typescript-eslint/parser": "^8",
     "bluebird": "3.7.2",
-    "body-parser": "^1.14.2",
+    "body-parser": "^1.20.4",
+    "c8": "^12",
     "chai": "4.2.0",
     "chai-as-promised": "7.1.1",
     "cors": "^2.7.1",
-    "coveralls": "3.0.12",
-    "express": "^4.13.3",
-    "glob": "7.1.6",
-    "istanbul": "0.4.5",
-    "istanbul-combine": "0.3.0",
-    "lerna": "^3.22.1",
-    "mocha": "10.2.0",
-    "nyc": "15.1.0",
+    "eslint": "^10",
+    "express": "^4.22.1",
+    "glob": "^15.0.8",
+    "lerna": "^10",
+    "mocha": "^12.0.3",
     "prettier": "^2.0.0",
     "source-map-support": "0.5.17",
-    "supertest": "4.0.1",
-    "ts-node": "8.8.2",
-    "tslint": "6.1.2",
-    "tslint-config-prettier": "1.18.0",
-    "tslint-plugin-prettier": "2.3.0",
-    "typescript": "4.7.2"
+    "supertest": "^7",
+    "ts-node": "^10.9.2",
+    "typescript": "~5.9.3"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "overrides": {
+    "glob@13": "^14.0.9",
+    "lerna": {
+      "npm-packlist": "^11.3.2",
+      "tar": "^8.1.9",
+      "semver": "^7.8.6"
+    },
+    "minimatch@>=7 <11.0.10": "^11.0.17"
   }
 }

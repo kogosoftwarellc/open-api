@@ -10,10 +10,10 @@
   ],
   "scripts": {
     "cover": "npm run pretest && ../../bin/nyc",
-    "prepare": "../../bin/tsc",
     "pretest": "touch test-dir/users/:id.js",
     "test-watch": "../../bin/tsc && npm run pretest && ../../bin/mocha --watch-extensions ts -w",
-    "test": "../../bin/mocha"
+    "test": "../../bin/mocha",
+    "prepack": "../../bin/tsc"
   },
   "repository": "https://github.com/kogosoftwarellc/open-api/tree/master/packages/fs-routes",
   "keywords": [

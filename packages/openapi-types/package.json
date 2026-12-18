@@ -5,8 +5,8 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "scripts": {
-    "prepare": "../../bin/tsc",
-    "test-watch": "../../bin/tsc"
+    "test-watch": "../../bin/tsc",
+    "prepack": "../../bin/tsc"
   },
   "keywords": [
     "openapi",

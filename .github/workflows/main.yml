@@ -13,7 +13,7 @@ jobs:
           node-version: 24
       - run: npm ci
       - run: npm run lint
-      - run: npm run bootstrap
+      - run: npm audit
       - run: npm run cover
       - run: npm run combine-coverage
       - name: Coveralls openapi-monorepo

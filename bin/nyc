@@ -1,15 +1,4 @@
 #!/bin/bash
-
 set -e
-
-nyc="$(dirname $(dirname $0))/node_modules/.bin/nyc"
-mocha="$(dirname $0)/mocha"
-
-$nyc \
-  --extension=.ts \
-  -r lcov \
-  -r text-summary \
-  -r json \
-  -r html \
-  --instrument \
-  $mocha
+exec c8 --reporter=lcov --reporter=text-summary --reporter=json --reporter=html \
+  "$(dirname "$0")/mocha" "$@"

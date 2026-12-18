@@ -7,7 +7,7 @@ var fetchOpenApi = require('../');
 var fs = require('fs');
 var LOG_PREFIX = 'fetch-openapi: ';
 var path = require('path');
-var request = require('request');
+var fetch = require('node-fetch');
 
 cli
   .version(require('../package.json').version)
@@ -75,16 +75,18 @@ if (apiDocFilePath) {
 
   generateSdk(apiDoc);
 } else {
-  request(
-    { url: apiDocUrl, json: true },
-    errHandler(error, function (err, res, body) {
-      if (res.statusCode !== 200) {
-        debug('statusCode is ' + res.statusCode);
-        error('Bad satus code for "' + apiDocUrl + '".  Does it exist?');
+  fetch(apiDocUrl)
+    .then(function (res) {
+      if (res.status !== 200) {
+        debug('statusCode is ' + res.status);
+        error('Bad status code for "' + apiDocUrl + '".  Does it exist?');
       }
-      generateSdk(body);
+      return res.json();
     })
-  );
+    .then(generateSdk)
+    .catch(function (err) {
+      error(err.message);
+    });
 }
 
 function generateSdk(apiDoc) {

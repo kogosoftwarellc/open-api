@@ -1,0 +1,4 @@
+**/dist/
+**/coverage/
+**/docs/
+packages/fetch-openapi/test/**/output.js

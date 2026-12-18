@@ -12,7 +12,7 @@ module.exports = function(packageName, packageSampleProjectsFilePath) {
 
       if (fs.existsSync(specPath)) {
         describe(specName, () => {
-          require(sampleProjectPath)(require(specPath));
+          require(path.resolve(__dirname, sampleProjectPath))(require(specPath));
         });
       }
     });
