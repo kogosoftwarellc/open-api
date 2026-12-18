@@ -378,17 +378,17 @@ validation middleware.
 
 #### Express Middleware to Validate Responses on All Routes
 
-By overriding the implementation of `res.send` within a middleware function, it is possible to perform `res.validateResponse` on all paths, and allow the paths to use `res.send` or `res.json`. The example below is how such a middleware might be added to `app.js`.
+By overriding the implementation of `res.json` within a middleware function, it is possible to perform `res.validateResponse` on all paths that send JSON, whether they use `res.json` or `res.send` with an object (Express passes an object given to `res.send` to `res.json`). `res.send` itself isn't overridden, because Express calls it again with the serialized string, which would then be validated as a string. The example below is how such a middleware might be added to `app.js`.
 
 ```javascript
 function validateAllResponses(req, res, next) {
     const strictValidation = req.apiDoc['x-express-openapi-validation-strict'] ? true : false;
     if (typeof res.validateResponse === 'function') {
-        const send = res.send;
-        res.send = function expressOpenAPISend(...args) {
+        const json = res.json;
+        res.json = function expressOpenAPIJson(...args) {
           const onlyWarn = !strictValidation;
           if (res.get('x-express-openapi-validation-error-for') !== undefined) {
-              return send.apply(res, args);
+              return json.apply(res, args);
           }
           const body = args[0];
           let validation = res.validateResponse(res.statusCode, body);
@@ -404,7 +404,7 @@ function validateAllResponses(req, res, next) {
               res.set('x-express-openapi-validation-error-for', res.statusCode.toString());
           }
           if (onlyWarn || !validation.errors) {
-              return send.apply(res, args);
+              return json.apply(res, args);
           } else {
               res.status(500);
               return res.json({ error: validationMessage });
