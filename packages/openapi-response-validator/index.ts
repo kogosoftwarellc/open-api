@@ -3,10 +3,32 @@ import Ajv, {
   Format,
   ErrorObject,
   ValidateFunction,
+  CodeOptions,
 } from 'ajv';
 import { IJsonSchema, OpenAPIV2, OpenAPIV3 } from 'openapi-types';
 
 const LOCAL_DEFINITION_REGEX = /^#\/([^\/]+)\/([^\/]+)$/;
+
+// OpenAPI uses the ECMA 262 (ES5.1) regular expression dialect for `pattern`.
+// Ajv compiles patterns with the `u` flag, which rejects escapes that ES5
+// allows, such as `\-` or `\@`, so retry without the flag when that fails.
+const patternRegExp: CodeOptions['regExp'] = Object.assign(
+  (pattern: string, u: string) => {
+    try {
+      return new RegExp(pattern, u);
+    } catch (error) {
+      if (!u) {
+        throw error;
+      }
+      try {
+        return new RegExp(pattern);
+      } catch {
+        throw error;
+      }
+    }
+  },
+  { code: 'openapi-response-validator patternRegExp' }
+);
 
 export interface IOpenAPIResponseValidator {
   validateResponse(
@@ -85,6 +107,7 @@ export default class OpenAPIResponseValidator
       strict: false,
       // @ts-ignore TODO get Ajv updated to account for logger
       logger: false,
+      code: { regExp: patternRegExp },
     });
 
     this.errorMapper = errorTransformer

@@ -5,6 +5,7 @@ import Ajv, {
   ErrorObject,
   KeywordDefinition,
   Options,
+  CodeOptions,
 } from 'ajv';
 import addFormats from 'ajv-formats';
 import { convertParametersToJSONSchema } from 'openapi-jsonschema-parameters';
@@ -12,6 +13,27 @@ import { IJsonSchema, OpenAPI, OpenAPIV3 } from 'openapi-types';
 import { dummyLogger, Logger } from 'ts-log';
 const contentTypeParser = require('content-type');
 const LOCAL_DEFINITION_REGEX = /^#\/([^\/]+)\/([^\/]+)$/;
+
+// OpenAPI uses the ECMA 262 (ES5.1) regular expression dialect for `pattern`.
+// Ajv compiles patterns with the `u` flag, which rejects escapes that ES5
+// allows, such as `\-` or `\@`, so retry without the flag when that fails.
+const patternRegExp: CodeOptions['regExp'] = Object.assign(
+  (pattern: string, u: string) => {
+    try {
+      return new RegExp(pattern, u);
+    } catch (error) {
+      if (!u) {
+        throw error;
+      }
+      try {
+        return new RegExp(pattern);
+      } catch {
+        throw error;
+      }
+    }
+  },
+  { code: 'openapi-request-validator patternRegExp' }
+);
 
 export interface IOpenAPIRequestValidator {
   validateRequest(request: OpenAPI.Request);
@@ -123,6 +145,10 @@ export default class OpenAPIRequestValidator
       // @ts-ignore TODO get Ajv updated to account for logger
       logger: false,
       ...(args.ajvOptions || {}),
+      code: {
+        regExp: patternRegExp,
+        ...(args.ajvOptions && args.ajvOptions.code),
+      },
     });
     addFormats(v);
 
