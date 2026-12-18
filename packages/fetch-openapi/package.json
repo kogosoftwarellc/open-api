@@ -1,6 +1,6 @@
 {
   "name": "fetch-openapi",
-  "version": "12.1.3",
+  "version": "13.0.0",
   "description": "Client SDK generator for openapi documents using fetch.",
   "main": "index.js",
   "bin": {
