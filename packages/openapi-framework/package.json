@@ -1,6 +1,6 @@
 {
   "name": "openapi-framework",
-  "version": "13.0.0",
+  "version": "13.0.1",
   "description": "An OpenAPI framework for any web framework",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -32,13 +32,13 @@
     "glob": "^15.0.8",
     "is-dir": "^1.0.0",
     "js-yaml": "^3.14.2",
-    "openapi-default-setter": "^13.0.0",
-    "openapi-request-coercer": "^13.0.0",
-    "openapi-request-validator": "^13.0.0",
-    "openapi-response-validator": "^13.0.0",
-    "openapi-schema-validator": "^13.0.0",
-    "openapi-security-handler": "^13.0.0",
-    "openapi-types": "^13.0.0",
+    "openapi-default-setter": "^13.0.1",
+    "openapi-request-coercer": "^13.0.1",
+    "openapi-request-validator": "^13.0.1",
+    "openapi-response-validator": "^13.0.1",
+    "openapi-schema-validator": "^13.0.1",
+    "openapi-security-handler": "^13.0.1",
+    "openapi-types": "^13.0.1",
     "ts-log": "^2.1.4"
   }
 }
