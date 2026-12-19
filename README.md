@@ -1,4 +1,4 @@
-# @open-api [![Coveralls Status][coveralls-image]][coveralls-url]
+# @open-api [![Coveralls Status][coveralls-image]][coveralls-url] [![Sponsor](https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/kogosoftwarellc)
 > A Monorepo of various packages to power OpenAPI in node.
 
 ## Quick Start Express

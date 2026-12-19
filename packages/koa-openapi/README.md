@@ -1,4 +1,4 @@
-# koa-openapi [![NPM version][npm-image]][npm-url] [![Downloads][downloads-image]][npm-url] [![Coveralls Status][coveralls-image]][coveralls-url]
+# koa-openapi [![NPM version][npm-image]][npm-url] [![Downloads][downloads-image]][npm-url] [![Coveralls Status][coveralls-image]][coveralls-url] [![Sponsor](https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/kogosoftwarellc)
 > An unopinionated OpenAPI framework for Koa.
 
 _Notice: This README is a work in progress and is based on [express-openapi's README](https://github.com/kogosoftwarellc/open-api/tree/master/packages/express-openapi/).  Consult that in addition to this until this Notice is removed._
