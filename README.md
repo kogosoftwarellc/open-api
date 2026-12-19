@@ -14,19 +14,19 @@ Repository-wide test coverage [![Coveralls Status][coveralls-image]][coveralls-u
 
 | Package | Monthly npm downloads |
 | --- | --- |
-| [express-openapi](./packages/express-openapi) | [![express-openapi Downloads][express-openapi-downloads-image]][express-openapi-npm-url] |
-| [fetch-openapi](./packages/fetch-openapi) | [![fetch-openapi Downloads][fetch-openapi-downloads-image]][fetch-openapi-npm-url] |
-| [fs-routes](./packages/fs-routes) | [![fs-routes Downloads][fs-routes-downloads-image]][fs-routes-npm-url] |
-| [koa-openapi](./packages/koa-openapi) | [![koa-openapi Downloads][koa-openapi-downloads-image]][koa-openapi-npm-url] |
-| [openapi-default-setter](./packages/openapi-default-setter) | [![openapi-default-setter Downloads][openapi-default-setter-downloads-image]][openapi-default-setter-npm-url] |
-| [openapi-framework](./packages/openapi-framework) | [![openapi-framework Downloads][openapi-framework-downloads-image]][openapi-framework-npm-url] |
-| [openapi-jsonschema-parameters](./packages/openapi-jsonschema-parameters) | [![openapi-jsonschema-parameters Downloads][openapi-jsonschema-parameters-downloads-image]][openapi-jsonschema-parameters-npm-url] |
-| [openapi-request-coercer](./packages/openapi-request-coercer) | [![openapi-request-coercer Downloads][openapi-request-coercer-downloads-image]][openapi-request-coercer-npm-url] |
-| [openapi-request-validator](./packages/openapi-request-validator) | [![openapi-request-validator Downloads][openapi-request-validator-downloads-image]][openapi-request-validator-npm-url] |
-| [openapi-response-validator](./packages/openapi-response-validator) | [![openapi-response-validator Downloads][openapi-response-validator-downloads-image]][openapi-response-validator-npm-url] |
-| [openapi-schema-validator](./packages/openapi-schema-validator) | [![openapi-schema-validator Downloads][openapi-schema-validator-downloads-image]][openapi-schema-validator-npm-url] |
-| [openapi-security-handler](./packages/openapi-security-handler) | [![openapi-security-handler Downloads][openapi-security-handler-downloads-image]][openapi-security-handler-npm-url] |
 | [openapi-types](./packages/openapi-types) | [![openapi-types Downloads][openapi-types-downloads-image]][openapi-types-npm-url] |
+| [openapi-schema-validator](./packages/openapi-schema-validator) | [![openapi-schema-validator Downloads][openapi-schema-validator-downloads-image]][openapi-schema-validator-npm-url] |
+| [openapi-response-validator](./packages/openapi-response-validator) | [![openapi-response-validator Downloads][openapi-response-validator-downloads-image]][openapi-response-validator-npm-url] |
+| [openapi-jsonschema-parameters](./packages/openapi-jsonschema-parameters) | [![openapi-jsonschema-parameters Downloads][openapi-jsonschema-parameters-downloads-image]][openapi-jsonschema-parameters-npm-url] |
+| [openapi-request-validator](./packages/openapi-request-validator) | [![openapi-request-validator Downloads][openapi-request-validator-downloads-image]][openapi-request-validator-npm-url] |
+| [openapi-request-coercer](./packages/openapi-request-coercer) | [![openapi-request-coercer Downloads][openapi-request-coercer-downloads-image]][openapi-request-coercer-npm-url] |
+| [openapi-default-setter](./packages/openapi-default-setter) | [![openapi-default-setter Downloads][openapi-default-setter-downloads-image]][openapi-default-setter-npm-url] |
+| [openapi-security-handler](./packages/openapi-security-handler) | [![openapi-security-handler Downloads][openapi-security-handler-downloads-image]][openapi-security-handler-npm-url] |
+| [fs-routes](./packages/fs-routes) | [![fs-routes Downloads][fs-routes-downloads-image]][fs-routes-npm-url] |
+| [openapi-framework](./packages/openapi-framework) | [![openapi-framework Downloads][openapi-framework-downloads-image]][openapi-framework-npm-url] |
+| [express-openapi](./packages/express-openapi) | [![express-openapi Downloads][express-openapi-downloads-image]][express-openapi-npm-url] |
+| [koa-openapi](./packages/koa-openapi) | [![koa-openapi Downloads][koa-openapi-downloads-image]][koa-openapi-npm-url] |
+| [fetch-openapi](./packages/fetch-openapi) | [![fetch-openapi Downloads][fetch-openapi-downloads-image]][fetch-openapi-npm-url] |
 | [restify-openapi](./packages/restify-openapi) | [![restify-openapi Downloads][restify-openapi-downloads-image]][restify-openapi-npm-url] |
 
 ## Development
