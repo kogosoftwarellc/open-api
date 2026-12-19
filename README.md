@@ -3,23 +3,31 @@
 
 ## Quick Start Express
 
-* See [express-openapi](https://github.com/kogosoftwarellc/open-api/tree/master/packages/express-openapi)&nbsp;&nbsp;&nbsp;[![express-openapi Downloads][express-openapi-downloads-image]][express-openapi-npm-url]
+* See [express-openapi](./packages/express-openapi)&nbsp;&nbsp;&nbsp;[![express-openapi Downloads][express-openapi-downloads-image]][express-openapi-npm-url]
 
 ## Quick Start Koa
-* See [koa-openapi](https://github.com/kogosoftwarellc/open-api/tree/master/packages/koa-openapi)&nbsp;&nbsp;&nbsp;[![koa-openapi Downloads][koa-openapi-downloads-image]][koa-openapi-npm-url]
+* See [koa-openapi](./packages/koa-openapi)&nbsp;&nbsp;&nbsp;[![koa-openapi Downloads][koa-openapi-downloads-image]][koa-openapi-npm-url]
 
 ## Packages
-* [express-openapi](https://github.com/kogosoftwarellc/open-api/tree/master/packages/express-openapi)
-* [fetch-openapi](https://github.com/kogosoftwarellc/open-api/tree/master/packages/fetch-openapi)
-* [fs-routes](https://github.com/kogosoftwarellc/open-api/tree/master/packages/fs-routes)
-* [openapi-default-setter](https://github.com/kogosoftwarellc/open-api/tree/master/packages/openapi-default-setter)
-* [openapi-framework](https://github.com/kogosoftwarellc/open-api/tree/master/packages/openapi-framework)
-* [openapi-jsonschema-parameters](https://github.com/kogosoftwarellc/open-api/tree/master/packages/openapi-jsonschema-parameters)
-* [openapi-request-coercer](https://github.com/kogosoftwarellc/open-api/tree/master/packages/openapi-request-coercer)
-* [openapi-request-validator](https://github.com/kogosoftwarellc/open-api/tree/master/packages/openapi-request-validator)
-* [openapi-response-validator](https://github.com/kogosoftwarellc/open-api/tree/master/packages/openapi-response-validator)
-* [openapi-schema-validator](https://github.com/kogosoftwarellc/open-api/tree/master/packages/openapi-schema-validator)
-* [openapi-types](https://github.com/kogosoftwarellc/open-api/tree/master/packages/openapi-types)
+
+Repository-wide test coverage [![Coveralls Status][coveralls-image]][coveralls-url]
+
+| Package | Monthly npm downloads |
+| --- | --- |
+| [express-openapi](./packages/express-openapi) | [![express-openapi Downloads][express-openapi-downloads-image]][express-openapi-npm-url] |
+| [fetch-openapi](./packages/fetch-openapi) | [![fetch-openapi Downloads][fetch-openapi-downloads-image]][fetch-openapi-npm-url] |
+| [fs-routes](./packages/fs-routes) | [![fs-routes Downloads][fs-routes-downloads-image]][fs-routes-npm-url] |
+| [koa-openapi](./packages/koa-openapi) | [![koa-openapi Downloads][koa-openapi-downloads-image]][koa-openapi-npm-url] |
+| [openapi-default-setter](./packages/openapi-default-setter) | [![openapi-default-setter Downloads][openapi-default-setter-downloads-image]][openapi-default-setter-npm-url] |
+| [openapi-framework](./packages/openapi-framework) | [![openapi-framework Downloads][openapi-framework-downloads-image]][openapi-framework-npm-url] |
+| [openapi-jsonschema-parameters](./packages/openapi-jsonschema-parameters) | [![openapi-jsonschema-parameters Downloads][openapi-jsonschema-parameters-downloads-image]][openapi-jsonschema-parameters-npm-url] |
+| [openapi-request-coercer](./packages/openapi-request-coercer) | [![openapi-request-coercer Downloads][openapi-request-coercer-downloads-image]][openapi-request-coercer-npm-url] |
+| [openapi-request-validator](./packages/openapi-request-validator) | [![openapi-request-validator Downloads][openapi-request-validator-downloads-image]][openapi-request-validator-npm-url] |
+| [openapi-response-validator](./packages/openapi-response-validator) | [![openapi-response-validator Downloads][openapi-response-validator-downloads-image]][openapi-response-validator-npm-url] |
+| [openapi-schema-validator](./packages/openapi-schema-validator) | [![openapi-schema-validator Downloads][openapi-schema-validator-downloads-image]][openapi-schema-validator-npm-url] |
+| [openapi-security-handler](./packages/openapi-security-handler) | [![openapi-security-handler Downloads][openapi-security-handler-downloads-image]][openapi-security-handler-npm-url] |
+| [openapi-types](./packages/openapi-types) | [![openapi-types Downloads][openapi-types-downloads-image]][openapi-types-npm-url] |
+| [restify-openapi](./packages/restify-openapi) | [![restify-openapi Downloads][restify-openapi-downloads-image]][restify-openapi-npm-url] |
 
 ## Development
 
@@ -77,10 +85,34 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 ```
 
-[express-openapi-downloads-image]: http://img.shields.io/npm/dm/express-openapi.svg
-[express-openapi-npm-url]: https://npmjs.org/package/express-openapi
-[koa-openapi-downloads-image]: http://img.shields.io/npm/dm/koa-openapi.svg
-[koa-openapi-npm-url]: https://npmjs.org/package/koa-openapi
+[express-openapi-downloads-image]: https://img.shields.io/npm/dm/express-openapi.svg
+[express-openapi-npm-url]: https://www.npmjs.com/package/express-openapi
+[fetch-openapi-downloads-image]: https://img.shields.io/npm/dm/fetch-openapi.svg
+[fetch-openapi-npm-url]: https://www.npmjs.com/package/fetch-openapi
+[fs-routes-downloads-image]: https://img.shields.io/npm/dm/fs-routes.svg
+[fs-routes-npm-url]: https://www.npmjs.com/package/fs-routes
+[koa-openapi-downloads-image]: https://img.shields.io/npm/dm/koa-openapi.svg
+[koa-openapi-npm-url]: https://www.npmjs.com/package/koa-openapi
+[openapi-default-setter-downloads-image]: https://img.shields.io/npm/dm/openapi-default-setter.svg
+[openapi-default-setter-npm-url]: https://www.npmjs.com/package/openapi-default-setter
+[openapi-framework-downloads-image]: https://img.shields.io/npm/dm/openapi-framework.svg
+[openapi-framework-npm-url]: https://www.npmjs.com/package/openapi-framework
+[openapi-jsonschema-parameters-downloads-image]: https://img.shields.io/npm/dm/openapi-jsonschema-parameters.svg
+[openapi-jsonschema-parameters-npm-url]: https://www.npmjs.com/package/openapi-jsonschema-parameters
+[openapi-request-coercer-downloads-image]: https://img.shields.io/npm/dm/openapi-request-coercer.svg
+[openapi-request-coercer-npm-url]: https://www.npmjs.com/package/openapi-request-coercer
+[openapi-request-validator-downloads-image]: https://img.shields.io/npm/dm/openapi-request-validator.svg
+[openapi-request-validator-npm-url]: https://www.npmjs.com/package/openapi-request-validator
+[openapi-response-validator-downloads-image]: https://img.shields.io/npm/dm/openapi-response-validator.svg
+[openapi-response-validator-npm-url]: https://www.npmjs.com/package/openapi-response-validator
+[openapi-schema-validator-downloads-image]: https://img.shields.io/npm/dm/openapi-schema-validator.svg
+[openapi-schema-validator-npm-url]: https://www.npmjs.com/package/openapi-schema-validator
+[openapi-security-handler-downloads-image]: https://img.shields.io/npm/dm/openapi-security-handler.svg
+[openapi-security-handler-npm-url]: https://www.npmjs.com/package/openapi-security-handler
+[openapi-types-downloads-image]: https://img.shields.io/npm/dm/openapi-types.svg
+[openapi-types-npm-url]: https://www.npmjs.com/package/openapi-types
+[restify-openapi-downloads-image]: https://img.shields.io/npm/dm/restify-openapi.svg
+[restify-openapi-npm-url]: https://www.npmjs.com/package/restify-openapi
 
 [coveralls-url]: https://coveralls.io/github/kogosoftwarellc/open-api?branch=main
 [coveralls-image]: https://coveralls.io/repos/github/kogosoftwarellc/open-api/badge.svg?branch=main
