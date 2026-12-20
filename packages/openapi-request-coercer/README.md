@@ -38,6 +38,10 @@ coercer.coerce(request);
 console.log(request.query.foo); //=> 5
 ```
 
+## Number and integer parameters
+
+A `number` or `integer` parameter is coerced with `Number()`. A value that is not a number, such as `abc`, is left as it is, so that the request validator can report it. This includes an empty or whitespace-only string, which is left as it is and not coerced to `0`.
+
 ## Boolean parameters
 
 By default a boolean parameter is coerced to:
