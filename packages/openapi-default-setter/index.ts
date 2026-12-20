@@ -97,7 +97,36 @@ function getDefaults(
 function setDefaults(obj: object, defaults: DefaultMap) {
   for (const name in defaults) {
     if (!(name in obj)) {
-      obj[name] = defaults[name];
+      obj[name] = cloneDefault(defaults[name]);
     }
   }
+}
+
+// Defaults are shared by every request, so objects and arrays are copied to
+// keep a request from changing the default of the next one.
+function cloneDefault(value: any): any {
+  if (Array.isArray(value)) {
+    return value.map(cloneDefault);
+  }
+
+  if (value !== null && typeof value === 'object' && isPlainObject(value)) {
+    const copy = Object.create(Object.getPrototypeOf(value));
+    for (const key of Object.keys(value)) {
+      // defineProperty keeps a key like `__proto__` an own property of the copy
+      Object.defineProperty(copy, key, {
+        value: cloneDefault(value[key]),
+        enumerable: true,
+        writable: true,
+        configurable: true,
+      });
+    }
+    return copy;
+  }
+
+  return value;
+}
+
+function isPlainObject(value: object): boolean {
+  const prototype = Object.getPrototypeOf(value);
+  return prototype === Object.prototype || prototype === null;
 }
