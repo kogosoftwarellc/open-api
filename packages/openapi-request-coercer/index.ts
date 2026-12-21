@@ -242,11 +242,18 @@ function buildCoercerForParam(args, param) {
       },
 
       integer: (schema, input) => {
+        // Number('') and Number(' ') are 0, but they are not numbers.
+        if (isBlank(input)) {
+          return input;
+        }
         const result = Math.floor(Number(input));
         return isNaN(result) ? input : result;
       },
 
       number: (schema, input) => {
+        if (isBlank(input)) {
+          return input;
+        }
         const result = Number(input);
         return isNaN(result) ? input : result;
       },
@@ -316,6 +323,10 @@ function buildCoercerForParam(args, param) {
   }
 
   return getCoercer(paramOrSchema.type).bind(null, paramOrSchema);
+}
+
+function isBlank(input) {
+  return typeof input === 'string' && input.trim() === '';
 }
 
 function byLocation(location) {
