@@ -40,6 +40,7 @@ export default class OpenAPISecurityHandler implements IOpenAPISecurityHandler {
     | OpenAPIV3.SecurityRequirementObject
   )[];
   private securitySets: SecuritySet[][];
+  private optional: boolean;
 
   constructor(args: OpenAPISecurityHandlerArgs) {
     const loggingKey = args && args.loggingKey ? args.loggingKey + ': ' : '';
@@ -64,6 +65,10 @@ export default class OpenAPISecurityHandler implements IOpenAPISecurityHandler {
     }
 
     this.operationSecurity = operationSecurity;
+    // An empty security requirement ({}) makes security optional.
+    this.optional = operationSecurity.some(
+      (security) => Object.keys(security).length === 0
+    );
     this.securitySets = operationSecurity
       .map((security) => {
         return Object.keys(security)
@@ -146,7 +151,7 @@ export default class OpenAPISecurityHandler implements IOpenAPISecurityHandler {
         );
       }, Promise.resolve(false))
       .then((result) => {
-        if (!result) {
+        if (!result && !this.optional) {
           return Promise.reject({
             status: 401,
             message:

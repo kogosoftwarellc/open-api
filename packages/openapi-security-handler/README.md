@@ -72,6 +72,7 @@ handler.handle(request).then(result => {
 * If any of the `securityHandlers` throw an error, the error will be available with `.catch`.
 * If all of the `securityHandlers` for the given `operationSecurity` scheme resolve with `true`, then `true` will be resolved.
 * If none of the `securityHandlers` resolve with `true` for _all_ of the `operationSecurity` schemes, then a 401 error will be thrown.
+* If `operationSecurity` contains an empty security requirement (`{}`), security is optional: the handlers are still run, and the promise resolves even when none of them accept the request.
 
 ## Successful Authentication
 
