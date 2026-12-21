@@ -3,6 +3,7 @@ import Ajv, {
   Format,
   ErrorObject,
   ValidateFunction,
+  Options,
   CodeOptions,
 } from 'ajv';
 import { IJsonSchema, OpenAPIV2, OpenAPIV3 } from 'openapi-types';
@@ -59,6 +60,7 @@ export interface OpenAPIResponseValidatorArgs {
     openAPIResponseValidatorValidationError: OpenAPIResponseValidatorError,
     ajvError: ErrorObject
   ): any;
+  ajvOptions?: Options;
 }
 
 export interface OpenAPIResponseValidatorError {
@@ -105,6 +107,7 @@ export default class OpenAPIResponseValidator
       // @ts-ignore TODO get Ajv updated to account for logger
       logger: false,
       code: { regExp: patternRegExp },
+      ...(args.ajvOptions || {}),
     });
 
     this.errorMapper = errorTransformer
