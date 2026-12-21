@@ -1,6 +1,14 @@
 # openapi-schema-validator [![NPM version][npm-image]][npm-url] [![Downloads][downloads-image]][npm-url] [![Coveralls Status][coveralls-image]][coveralls-url] [![Sponsor](https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/kogosoftwarellc)
 > A validator for OpenAPI documents.
 
+## Sponsorship
+
+If you use these OpenAPI tools, help fund bug fixes, documentation, and ongoing maintenance.
+
+<!-- sponsors -->
+[Become our first sponsor](https://github.com/sponsors/kogosoftwarellc)
+<!-- /sponsors -->
+
 ## Supported OpenAPI versions
 
 * `v3`

@@ -4,6 +4,14 @@
 `fs-routes` is the basis for convention based routing tools in node.  You can use
 the output of `fs-routes` to load route modules for any web framework.
 
+## Sponsorship
+
+If you use these OpenAPI tools, help fund bug fixes, documentation, and ongoing maintenance.
+
+<!-- sponsors -->
+[Become our first sponsor](https://github.com/sponsors/kogosoftwarellc)
+<!-- /sponsors -->
+
 ## Highlights
 
 * Generates routes based on directory structure.

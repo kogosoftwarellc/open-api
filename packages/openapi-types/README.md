@@ -2,6 +2,14 @@
 
 > Types for OpenAPI documents.
 
+## Sponsorship
+
+If you use these OpenAPI tools, help fund bug fixes, documentation, and ongoing maintenance.
+
+<!-- sponsors -->
+[Become our first sponsor](https://github.com/sponsors/kogosoftwarellc)
+<!-- /sponsors -->
+
 ## Usage
 
 ```typescript

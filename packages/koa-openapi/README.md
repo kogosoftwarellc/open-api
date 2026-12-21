@@ -3,6 +3,14 @@
 
 _Notice: This README is a work in progress and is based on [express-openapi's README](https://github.com/kogosoftwarellc/open-api/tree/master/packages/express-openapi/).  Consult that in addition to this until this Notice is removed._
 
+## Sponsorship
+
+If you use these OpenAPI tools, help fund bug fixes, documentation, and ongoing maintenance.
+
+<!-- sponsors -->
+[Become our first sponsor](https://github.com/sponsors/kogosoftwarellc)
+<!-- /sponsors -->
+
 ## Getting Started
 
 *To see example projects, look at our [test suite](https://github.com/kogosoftwarellc/open-api/tree/master/packages/koa-openapi/test/sample-projects).*

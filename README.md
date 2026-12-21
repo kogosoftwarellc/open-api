@@ -1,6 +1,14 @@
 # @open-api [![Coveralls Status][coveralls-image]][coveralls-url] [![Sponsor](https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/kogosoftwarellc)
 > A Monorepo of various packages to power OpenAPI in node.
 
+## Sponsorship
+
+If you use these OpenAPI tools, help fund bug fixes, documentation, and ongoing maintenance.
+
+<!-- sponsors -->
+[Become our first sponsor](https://github.com/sponsors/kogosoftwarellc)
+<!-- /sponsors -->
+
 ## Quick Start Express
 
 * See [express-openapi](./packages/express-openapi)&nbsp;&nbsp;&nbsp;[![express-openapi Downloads][express-openapi-downloads-image]][express-openapi-npm-url]
