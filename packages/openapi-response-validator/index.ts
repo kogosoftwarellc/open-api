@@ -270,7 +270,9 @@ function recursiveTransformOpenAPIV3Definitions(object) {
     );
     writeOnlyProps.forEach((value) => {
       const index = object.required.indexOf(value);
-      object.required.splice(index, 1);
+      if (index !== -1) {
+        object.required.splice(index, 1);
+      }
     });
   }
 
