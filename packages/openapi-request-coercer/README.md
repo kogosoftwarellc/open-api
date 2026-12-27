@@ -48,7 +48,7 @@ console.log(request.query.foo); //=> 5
 
 ## Number and integer parameters
 
-A `number` or `integer` parameter is coerced with `Number()`. A value that is not a number, such as `abc`, is left as it is, so that the request validator can report it. This includes an empty or whitespace-only string, which is left as it is and not coerced to `0`.
+A `number` or `integer` parameter is coerced with `Number()`. A value that is not a number, such as `abc`, is left as it is, so that the request validator can report it. This includes an empty or whitespace-only string, which is left as it is and not coerced to `0`. An `integer` parameter given a value with a fraction, such as `1.5`, is left as it is too, instead of being rounded down.
 
 ## Boolean parameters
 
