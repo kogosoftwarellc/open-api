@@ -46,8 +46,16 @@ export default function fsRoutes(
 ): FsRoute[] {
   dir = path.resolve(process.cwd(), dir);
   options.glob = options.glob || '**/*.js';
-  options.indexFileRegExp = options.indexFileRegExp || /(?:index)?\.js$/;
-  const cacheKey = dir + options.glob;
+  // Only a file actually named "index.js" is an index file. Without the
+  // lookbehind, "myindex.js" would lose its "index" suffix and be routed
+  // as "/my".
+  options.indexFileRegExp =
+    options.indexFileRegExp || /(?:(?<=^|\/)index)?\.js$/;
+  const cacheKey = JSON.stringify([
+    dir,
+    options.glob,
+    String(options.indexFileRegExp),
+  ]);
 
   if (!memo[cacheKey]) {
     memo[cacheKey] = glob
