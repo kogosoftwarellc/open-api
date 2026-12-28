@@ -173,6 +173,14 @@ function getSchema(parameters, type) {
       const contentSchema = getJsonContentSchema(param);
       if ('schema' in param || contentSchema) {
         paramSchema = handleNullableSchema(param.schema || contentSchema);
+        if (
+          'schema' in param &&
+          'example' in param &&
+          paramSchema &&
+          typeof paramSchema === 'object'
+        ) {
+          paramSchema.example = param.example;
+        }
         if ('examples' in param) {
           paramSchema.examples = getExamples(param.examples);
         }
