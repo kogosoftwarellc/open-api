@@ -10,6 +10,10 @@ function assertRoutes(routes) {
       route: '/home',
     },
     {
+      path: testDir + '/myindex.js',
+      route: '/myindex',
+    },
+    {
       path: testDir + '/users/index.js',
       route: '/users/',
     },
@@ -41,6 +45,25 @@ describe('fs-routes', () => {
     it('should workd', () => {
       assertRoutes(fsRoutes('test-dir')); // caching
       assertRoutes(fsRoutes('test-dir')); // caching
+    });
+  });
+
+  describe('when run again with a different indexFileRegExp', () => {
+    it('should not return the routes cached for the default pattern', () => {
+      const routes = fsRoutes('test-dir', {
+        indexFileRegExp: /(?:query)?\.js$/,
+      });
+      assert.deepEqual(
+        routes.map((route) => route.route),
+        [
+          '/home',
+          '/myindex',
+          '/users/index',
+          '/users/',
+          '/users/{id}',
+          '/users/:id',
+        ]
+      );
     });
   });
 
