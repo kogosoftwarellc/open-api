@@ -246,8 +246,10 @@ function buildCoercerForParam(args, param) {
         if (isBlank(input)) {
           return input;
         }
-        const result = Math.floor(Number(input));
-        return isNaN(result) ? input : result;
+        // A value with a fraction is not an integer: leave it for the
+        // validator to reject instead of rounding it down to another number.
+        const result = Number(input);
+        return Number.isInteger(result) ? result : input;
       },
 
       number: (schema, input) => {
