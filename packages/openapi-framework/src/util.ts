@@ -365,7 +365,7 @@ export function withNoDuplicates(arr) {
   while (index > 0) {
     --index;
     const item = arr[index];
-    const key = [item.name, item.location].join(';////|||||\\\\;');
+    const key = [item.name, item.in].join(';////|||||\\\\;');
 
     if (key in seenParams) {
       continue;
