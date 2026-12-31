@@ -279,7 +279,8 @@ export default class OpenAPIRequestValidator
       for (const mediaTypeKey in args.requestBody.content) {
         const bodyContentSchema = args.requestBody.content[mediaTypeKey].schema;
         const copied = JSON.parse(JSON.stringify(bodyContentSchema));
-        const resolvedSchema = resolveAndSanitizeRequestBodySchema(copied, v);
+        const resolvedSchema = resolveRequestBodySchema(copied, v);
+        sanitizeReadonlyPropertiesFromRequired(resolvedSchema);
         this.requestBodyValidators[mediaTypeKey] = v.compile(
           transformOpenAPIV3Definitions({
             properties: {
@@ -701,7 +702,7 @@ function withAddedLocation(location, errors) {
   return errors;
 }
 
-function resolveAndSanitizeRequestBodySchema(
+function resolveRequestBodySchema(
   requestBodySchema:
     | OpenAPIV3.ReferenceObject
     | OpenAPIV3.NonArraySchemaObject
@@ -714,21 +715,16 @@ function resolveAndSanitizeRequestBodySchema(
   if ('properties' in requestBodySchema) {
     const schema = requestBodySchema as OpenAPIV3.NonArraySchemaObject;
     Object.keys(schema.properties).forEach((property) => {
-      let prop = schema.properties[property];
-      prop = sanitizeReadonlyPropertiesFromRequired(prop);
+      const prop = schema.properties[property];
       if (!prop.hasOwnProperty('$ref') && !prop.hasOwnProperty('items')) {
-        prop = resolveAndSanitizeRequestBodySchema(prop, v);
+        resolveRequestBodySchema(prop, v);
       }
     });
-    requestBodySchema = sanitizeReadonlyPropertiesFromRequired(
-      requestBodySchema
-    );
   } else if ('$ref' in requestBodySchema) {
     resolved = v.getSchema(requestBodySchema.$ref);
     if (resolved && resolved.schema) {
       copied = JSON.parse(JSON.stringify(resolved.schema));
-      copied = sanitizeReadonlyPropertiesFromRequired(copied);
-      copied = resolveAndSanitizeRequestBodySchema(copied, v);
+      copied = resolveRequestBodySchema(copied, v);
       requestBodySchema = copied;
     }
   } else if ('items' in requestBodySchema) {
@@ -736,49 +732,37 @@ function resolveAndSanitizeRequestBodySchema(
       resolved = v.getSchema(requestBodySchema.items.$ref);
       if (resolved && resolved.schema) {
         copied = JSON.parse(JSON.stringify(resolved.schema));
-        copied = sanitizeReadonlyPropertiesFromRequired(copied);
-        copied = resolveAndSanitizeRequestBodySchema(copied, v);
+        copied = resolveRequestBodySchema(copied, v);
         requestBodySchema.items = copied;
       }
     }
   } else if ('allOf' in requestBodySchema) {
-    requestBodySchema.allOf = requestBodySchema.allOf.map((val):
-      | OpenAPIV3.ReferenceObject
-      | OpenAPIV3.NonArraySchemaObject
-      | OpenAPIV3.ArraySchemaObject => {
-      val = sanitizeReadonlyPropertiesFromRequired(val);
-      return resolveAndSanitizeRequestBodySchema(val, v);
-    });
+    requestBodySchema.allOf = requestBodySchema.allOf.map((val) =>
+      resolveRequestBodySchema(val, v)
+    );
   } else if ('oneOf' in requestBodySchema) {
-    requestBodySchema.oneOf = requestBodySchema.oneOf.map((val):
-      | OpenAPIV3.ReferenceObject
-      | OpenAPIV3.NonArraySchemaObject
-      | OpenAPIV3.ArraySchemaObject => {
-      val = sanitizeReadonlyPropertiesFromRequired(val);
-      return resolveAndSanitizeRequestBodySchema(val, v);
-    });
+    requestBodySchema.oneOf = requestBodySchema.oneOf.map((val) =>
+      resolveRequestBodySchema(val, v)
+    );
   } else if ('anyOf' in requestBodySchema) {
-    requestBodySchema.anyOf = requestBodySchema.anyOf.map((val):
-      | OpenAPIV3.ReferenceObject
-      | OpenAPIV3.NonArraySchemaObject
-      | OpenAPIV3.ArraySchemaObject => {
-      val = sanitizeReadonlyPropertiesFromRequired(val);
-      return resolveAndSanitizeRequestBodySchema(val, v);
-    });
+    requestBodySchema.anyOf = requestBodySchema.anyOf.map((val) =>
+      resolveRequestBodySchema(val, v)
+    );
   }
   return requestBodySchema;
 }
 
 function sanitizeReadonlyPropertiesFromRequired(
-  schema:
-    | OpenAPIV3.ReferenceObject
-    | OpenAPIV3.NonArraySchemaObject
-    | OpenAPIV3.ArraySchemaObject
+  schema: Partial<OpenAPIV3.SchemaObject> & { $ref?: string }
 ) {
-  if ('properties' in schema && 'required' in schema) {
+  if (!schema || typeof schema !== 'object') {
+    return;
+  }
+
+  if ('properties' in schema && Array.isArray(schema.required)) {
     const readOnlyProps = Object.keys(schema.properties).map((key) => {
       const prop = schema.properties[key];
-      if (prop && 'readOnly' in prop) {
+      if (prop && typeof prop === 'object' && 'readOnly' in prop) {
         if (prop.readOnly === true) {
           return key;
         }
@@ -794,7 +778,20 @@ function sanitizeReadonlyPropertiesFromRequired(
         }
       });
   }
-  return schema;
+  if (schema.properties) {
+    Object.values(schema.properties).forEach(
+      sanitizeReadonlyPropertiesFromRequired
+    );
+  }
+  if ('items' in schema) {
+    sanitizeReadonlyPropertiesFromRequired(schema.items);
+  }
+  if (typeof schema.additionalProperties === 'object') {
+    sanitizeReadonlyPropertiesFromRequired(schema.additionalProperties);
+  }
+  (['allOf', 'oneOf', 'anyOf'] as const).forEach((keyword) => {
+    schema[keyword]?.forEach(sanitizeReadonlyPropertiesFromRequired);
+  });
 }
 
 function recursiveTransformOpenAPIV3Definitions(object) {
