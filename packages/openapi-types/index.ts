@@ -41,16 +41,6 @@ export namespace OpenAPI {
 export namespace OpenAPIV3_2 {
   type Modify<T, R> = Omit<T, keyof R> & R;
 
-  type OAuthFlowObject = {
-    authorizationUrl?: string;
-    deviceAuthorizationUrl?: string;
-    tokenUrl?: string;
-    refreshUrl?: string;
-    scopes: {
-      [scope: string]: string;
-    };
-  };
-
   type PathsWebhooksComponents<T extends {} = {}> = {
     paths: PathsObject<T>;
     webhooks: Record<string, PathItemObject | ReferenceObject>;
@@ -238,12 +228,13 @@ export namespace OpenAPIV3_2 {
     {
       oauth2MetadataUrl?: string;
       deprecated?: boolean;
-      flows: {
-        implicit?: OAuthFlowObject;
-        password?: OAuthFlowObject;
-        clientCredentials?: OAuthFlowObject;
-        authorizationCode?: OAuthFlowObject;
-        deviceAuthorization?: OAuthFlowObject;
+      flows: OpenAPIV3_1.OAuth2SecurityScheme['flows'] & {
+        deviceAuthorization?: {
+          deviceAuthorizationUrl: string;
+          tokenUrl: string;
+          refreshUrl?: string;
+          scopes: { [scope: string]: string };
+        };
       };
     }
   >;
